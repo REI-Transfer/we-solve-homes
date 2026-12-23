@@ -186,7 +186,7 @@ export default function CheckPage() {
           <p className="mt-2">
             <a href={config.privacyPolicyUrl} className="underline-offset-2 hover:underline">Privacy Policy</a>
             {" · "}
-            <a href={config.termsUrl} className="underline-offset-2 hover:underline">Terms of Service</a>
+            <a href={config.termsUrl} className="underline-offset-2 hover:underline">Terms &amp; Conditions</a>
           </p>
           <p className="mt-2">© {new Date().getFullYear()} {brand.companyName}</p>
         </div>

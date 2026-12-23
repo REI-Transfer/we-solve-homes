@@ -9,6 +9,8 @@ import { AddressAutocomplete, type AddressAutocompleteHandle, type AddressDetail
 import { isWithinServiceArea } from "@/lib/service-area"
 import { marketPhrase, type Brand } from "@/lib/brand"
 import { RecordSurveyCard } from "@/components/v2/record-survey-card"
+import { AgreementLine } from "@/components/agreement-line"
+import { SUBMIT_LABEL } from "@/lib/consent"
 
 interface SurveyData {
   address: string
@@ -302,6 +304,7 @@ function CurrentSurveyCard({ initialAddress, initialDetails, brand }: SurveyCard
         meta_event_id: eventId,
         meta_event_name: qualified ? 'Lead' : 'LeadLowIntent',
         meta_value: qualified ? score * 25 : 0,
+        tcpa_consent: true,
       }
       // Fire weighted Meta Pixel event (browser-side; CAPI is a separate later phase)
       if (typeof window !== 'undefined' && (window as { fbq?: (...args: unknown[]) => void }).fbq) {
@@ -382,6 +385,7 @@ function CurrentSurveyCard({ initialAddress, initialDetails, brand }: SurveyCard
         city, state, zip,
         source: 'basic-capture',
         submittedAt: new Date().toISOString(),
+        tcpa_consent: true,
       }
       await fetch('/api/submit', {
         method: 'POST',
@@ -854,13 +858,14 @@ function CurrentSurveyCard({ initialAddress, initialDetails, brand }: SurveyCard
               </span>
             ) : (
               <>
-                {((twoStep && phase === 2 && step === 7) || (!twoStep && step === totalSteps)) ? "Get My Cash Offer" : "Continue"}
-                {!((twoStep && phase === 2 && step === 7) || (!twoStep && step === totalSteps)) && <ArrowRight className="ml-2 h-5 w-5" />}
+                {((twoStep && phase === 2 && step === 7) || step === totalSteps) ? SUBMIT_LABEL : "Continue"}
+                {!((twoStep && phase === 2 && step === 7) || step === totalSteps) && <ArrowRight className="ml-2 h-5 w-5" />}
               </>
             )}
           </Button>
         </div>
         )}
+        {step === totalSteps && <AgreementLine companyName={brand.companyName} />}
       </div>
     </div>
   )
